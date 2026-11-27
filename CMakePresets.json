@@ -9,7 +9,8 @@
       "installDir": "${sourceDir}/installation/${presetName}",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "cl.exe",
-        "CMAKE_CXX_COMPILER": "cl.exe"
+        "CMAKE_CXX_COMPILER": "cl.exe",
+        "CMAKE_CXX_STANDARD": "17"
       },
       "condition": {
         "type": "equals",
@@ -25,6 +26,9 @@
       "architecture": {
         "value": "x64",
         "strategy": "external"
+      },
+      "environment": {
+        "LLVM_DIR": "C:/ProgramFiles/llvm-21.1.1-windows-amd64-msvc17-msvcrt-dbg/lib/cmake/llvm"
       },
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
     },

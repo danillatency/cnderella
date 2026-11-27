@@ -14,6 +14,7 @@ set(CPP_PARTS
     "semantical_analyzer/AASTreeVerticesScoping.cpp"
     "semantical_analyzer/AASTreeVerticesValidation.cpp"
     "semantical_analyzer/AASTreeVerticesOptimization.cpp"
+    "semantical_analyzer/AASTreeVerticesGenerates.cpp"
 
     "errors/TerminalErrors.cpp"
     "errors/NonTerminalErrors.cpp"
@@ -21,6 +22,10 @@ set(CPP_PARTS
 )
 
 add_executable(cnderella Main.cpp  ${CPP_PARTS})
+# for includes work
+target_include_directories(cnderella PRIVATE ${LLVM_INCLUDE_DIRS})
+# LLVMExports.cmake exports all cmake libraries/targets one can link to
+target_link_libraries(cnderella PRIVATE LLVMCore LLVMSupport)
 
 install(TARGETS cnderella RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}")
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/oolong_programs" DESTINATION "${CMAKE_INSTALL_PREFIX}")
