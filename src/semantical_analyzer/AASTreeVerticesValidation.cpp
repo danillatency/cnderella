@@ -302,7 +302,7 @@ vector<logic_error>* aast::LocalDeclaration::checkTypes() {
 
 vector<logic_error>* aast::IdentifierBeginningExpression::checkTypes() {
 	vector<logic_error>* errors = new vector<logic_error>();
-	if (this->identifier.rfind("system", 0) == 0) { 
+	if (!this->identifier.find("system", 0)) { 
 		this->type = "System";
 		return errors;
 	}
