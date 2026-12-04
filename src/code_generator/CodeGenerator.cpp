@@ -1,4 +1,5 @@
 #include <vector>
+#include <sstream>
 #include <set>
 #include <llvm/IR/Type.h>
 #include <llvm/IR/IRBuilder.h>
@@ -25,6 +26,22 @@ string CodeGenerator::produceMethodUniqueName(string className, string methodNam
 		concatenatedParameters += parameterDeclarations->at(i)->getName() + ".";
 	concatenatedParameters += parameterDeclarations->at(parameterDeclarations->size() - 1)->getName();
 	return className + "." + methodName + "." + concatenatedParameters;
+}
+
+aast::ClassStatement* CodeGenerator::byUniqueName(string name) {
+	istringstream stream(name);
+	string next;
+	std::getline(stream, next, '.');
+	aast::ClassDeclaration* classDeclaration = dynamic_cast<aast::ClassDeclaration*>(this->tree->searchHere(next, nullptr));
+	std::getline(stream, next, '.');
+	vector<aast::ParameterDeclaration*> parameterDeclarations;
+	string type;
+	while (std::getline(stream, type, '.')) {
+		aast::ParameterDeclaration* parameterDeclaration = new aast::ParameterDeclaration();
+		parameterDeclaration->setType(type);
+		parameterDeclarations.push_back(parameterDeclaration);
+	}
+	return dynamic_cast<aast::ClassStatement*>(classDeclaration->getClassBody()->searchEverywhere(next == "this" ? "" : next, &parameterDeclarations));
 }
 
 void CodeGenerator::collectStructures() {
@@ -93,10 +110,10 @@ void CodeGenerator::collectFunction(aast::ClassStatement* classStatement, string
 void CodeGenerator::generate() {
 	this->collectStructures();
 	for (auto it = this->functions.begin(); it != this->functions.end(); it++)
-		this->generateMethod(it->second, nullptr);
+		this->generateFunction(it->second, this->byUniqueName(it->first));
 }
 
-void CodeGenerator::generateMethod(Function* f, aast::MethodDeclaration* methodDeclaration) {
+void CodeGenerator::generateFunction(Function* f, aast::ClassStatement* methodOrConstructorDeclaration) {
 	BasicBlock* entry = BasicBlock::Create(this->context, "entry", f);
 	this->builder.SetInsertPoint(entry);
 }

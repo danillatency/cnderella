@@ -29,13 +29,15 @@ public:
 
 	string produceMethodUniqueName(string className, string methodName, vector<aast::ParameterDeclaration*>* parameterDeclarations);
 
+	aast::ClassStatement* byUniqueName(string name);
+
 	void collectStructures();
 
 	void collectFunction(aast::ClassStatement*, string inClass);
 
 	void generate();
 
-	void generateMethod(Function* f, aast::MethodDeclaration* methodDeclaration);
+	void generateFunction(Function* f, aast::ClassStatement* methodOrConstructorDeclaration);
 };
 
 
