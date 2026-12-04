@@ -60,7 +60,8 @@ static void populateLiteralCreationStatements(aast::LiteralBeginningExpression& 
             float integerPart;
             float fractionalPart = abs(modf(oldLiteralFloat->value, &integerPart));
             fractionalPart *= pow(10, 6);
-            string identifier = "systemAllocateFloat_"s + to_string(static_cast<int>(integerPart)) + "_"s + to_string(static_cast<int>(fractionalPart));
+            string integerPartStringified = integerPart < 0 && integerPart > -1 ? "-0" : to_string(static_cast<int>(integerPart));
+            string identifier = "systemAllocateFloat_"s + integerPartStringified + "_"s + to_string(static_cast<int>(fractionalPart));
             systemAssignmentExpression->setIdentifier(identifier);
             expression.setMultiSpan(oldLiteralFloat->multiSpan);
         }
