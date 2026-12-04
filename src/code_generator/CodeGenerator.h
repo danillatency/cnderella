@@ -7,6 +7,7 @@
 #include <llvm/IR/IRBuilder.h>
 #include <llvm/IR/Module.h>
 #include <llvm/IR/Value.h>
+#include <llvm/IR/Instructions.h>
 
 #include "../semantical_analyzer/AASTreeVertices.h"
 
@@ -23,7 +24,9 @@ public:
 	FunctionCallee mallocFunction;
 	std::map<string, StructType*> structures;
 	std::map<string, Function*> functions;
+	std::map<aast::Entity*, AllocaInst*> stackSpaces;
 	std::set<string> collectedFunctions;
+	Function* currentFunction;
 
 	CodeGenerator(aast::Program* tree);
 
@@ -37,7 +40,17 @@ public:
 
 	void generate();
 
-	void generateFunction(Function* f, aast::ClassStatement* methodOrConstructorDeclaration);
+	void generateFunction(aast::ClassStatement* methodOrConstructorDeclaration);
+
+	void generateAnyBody(aast::AnyBody* body);
+
+	void generateLocalDeclaration(aast::LocalDeclaration* localDeclaration);
+
+	Value* generateExpression(aast::Expression* expression);
+
+	void generateAssignment(aast::Assignment* assignment);
+
+	AllocaInst* allocateStackSpace(Function* f, Value* initializer, string name);
 };
 
 
