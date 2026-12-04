@@ -356,6 +356,7 @@ namespace aast {
 
 	public:
 		void setExpression1(Expression* expression1);
+		aast::Expression* getExpression1();
 
 		void setExpression2(Expression* expression2);
 		aast::Expression* getExpression2();
@@ -376,7 +377,7 @@ namespace aast {
 
 	public:
 		void setCondition(Expression* condition);
-		aast::Expression* getCondition();
+		Expression* getCondition();
 
 		void addTrueStatement(Statement* statement);
 		AnyBody* getTrueBody();
@@ -399,6 +400,7 @@ namespace aast {
 
 	public:
 		void setCondition(Expression* condition);
+		Expression* getCondition();
 
 		void addStatement(Statement* statement);
 		AnyBody* getBody();

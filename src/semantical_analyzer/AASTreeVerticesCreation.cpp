@@ -159,6 +159,9 @@ vector<aast::Expression*> aast::Call::getExpressions() {
 void aast::Assignment::setExpression1(aast::Expression* expression1) {
 	this->expression1 = expression1;
 }
+aast::Expression* aast::Assignment::getExpression1() {
+	return this->expression1;
+}
 void aast::Assignment::setExpression2(aast::Expression* expression2) {
 	this->expression2 = expression2;
 }
@@ -189,6 +192,9 @@ aast::AnyBody* aast::IfStatement::getFalseBody() {
 
 void aast::WhileStatement::setCondition(aast::Expression* condition) {
 	this->condition = condition;
+}
+aast::Expression* aast::WhileStatement::getCondition() {
+	return this->condition;
 }
 void aast::WhileStatement::addStatement(aast::Statement* statement) {
 	this->body->addStatement(statement);
