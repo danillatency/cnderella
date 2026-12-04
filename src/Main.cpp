@@ -5,6 +5,7 @@
 #include "lexical_analyzer/LexicalAnalyzer.h"
 #include "syntactical_analyzer/SyntacticalAnalyzer.h"
 #include "semantical_analyzer/SemanticalAnalyzer.h"
+#include "code_generator/CodeGenerator.h"
 
 
 using namespace std;
@@ -36,14 +37,19 @@ int main(int argc, char* argv[]) {
 
 		semanticalAnalyzer.mapToAAST(ground.getProgram());
 
-		semanticalAnalyzer.visualize();
+		//semanticalAnalyzer.visualize();
 
 		semanticalAnalyzer.checkDeclarationSignatures();
 		semanticalAnalyzer.checkTypes();
 		semanticalAnalyzer.throwErrors();
 		cout << "\n";
 		semanticalAnalyzer.optimize();
-		semanticalAnalyzer.visualize();
+		//semanticalAnalyzer.visualize();
+		
+		CodeGenerator codeGenerator(semanticalAnalyzer.getTree());
+
+		codeGenerator.generate();
+
 		// cin.ignore();
 	}
 	catch (const exception& e) {

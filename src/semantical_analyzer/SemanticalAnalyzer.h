@@ -29,6 +29,8 @@ public:
 	void visualize();
 
 	void optimize();
+
+	aast::Program* getTree();
 };
 
 

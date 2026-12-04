@@ -1,9 +1,9 @@
 #ifndef aastreeverticesheader
 #define aastreeverticesheader
 
+#include <map>
 #include <vector>
 #include <stdexcept>
-#include <llvm/IR/Value.h>
 
 #include "../lexical_analyzer/Tokens.h"
 
@@ -33,8 +33,6 @@ namespace aast {
 
 		virtual void optimize();
 
-		virtual llvm::Value* generate() = 0;
-
 		// extract to another class
 		// bool isInheritedFrom(Expression* entity);
 	};
@@ -61,6 +59,7 @@ namespace aast {
 
 	public:
 		void addClassDeclaration(ClassDeclaration* classDeclaration);
+		vector<ClassDeclaration*>* getClassDeclarations();
 
 		void selfPrint(unsigned int depth) override;
 
@@ -73,8 +72,6 @@ namespace aast {
 		vector<logic_error>* checkTypes() override;
 
 		void optimize() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -105,8 +102,6 @@ namespace aast {
 		vector<logic_error>* checkDeclarationSignatures() override;
 
 		void optimize() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -132,8 +127,6 @@ namespace aast {
 		void setEnclosing(EnclosingEntity* entity) override;
 
 		void optimize() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -178,8 +171,6 @@ namespace aast {
 		void setEnclosing(EnclosingEntity* entity) override;
 
 		void optimize() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -198,8 +189,6 @@ namespace aast {
 		void selfPrint(unsigned int depth) override;
 
 		vector<logic_error>* checkTypes() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -228,8 +217,6 @@ namespace aast {
 		void setEnclosing(EnclosingEntity* entity) override;
 
 		void optimize() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -242,6 +229,7 @@ namespace aast {
 	class Expression;
 	class LocalDeclaration : public Statement {
 	private:
+		int index;
 		string name;
 		Expression* expression;
 
@@ -258,7 +246,8 @@ namespace aast {
 
 		void setEnclosing(EnclosingEntity* entity) override;
 
-		llvm::Value* generate();
+		void setIndex(int index);
+		const int getIndex();
 	};
 
 
@@ -291,8 +280,6 @@ namespace aast {
 		void selfPrint(unsigned int depth) override;
 
 		vector<logic_error>* checkTypes() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -313,8 +300,6 @@ namespace aast {
 		void selfPrint(unsigned int depth) override;
 
 		vector<logic_error>* checkTypes() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -331,8 +316,6 @@ namespace aast {
 		vector<logic_error>* checkTypes() override;
 
 		void setEnclosing(EnclosingEntity* entity) override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -341,8 +324,6 @@ namespace aast {
 		void selfPrint(unsigned int depth) override;
 
 		vector<logic_error>* checkTypes() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -351,8 +332,6 @@ namespace aast {
 		void selfPrint(unsigned int depth) override;
 
 		vector<logic_error>* checkTypes() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -367,8 +346,6 @@ namespace aast {
 		void selfPrint(unsigned int depth) override;
 
 		vector<logic_error>* checkTypes() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -388,8 +365,6 @@ namespace aast {
 		vector<logic_error>* checkTypes() override;
 
 		void setEnclosing(EnclosingEntity* entity) override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -414,8 +389,6 @@ namespace aast {
 		vector<logic_error>* checkTypes() override;
 
 		void setEnclosing(EnclosingEntity* entity) override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -437,8 +410,6 @@ namespace aast {
 		void setEnclosing(EnclosingEntity* entity) override;
 
 		void optimize() override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -455,8 +426,6 @@ namespace aast {
 		vector<logic_error>* checkTypes() override;
 
 		void setEnclosing(EnclosingEntity* entity) override;
-
-		llvm::Value* generate();
 	};
 
 
@@ -485,13 +454,12 @@ namespace aast {
 		void setEnclosing(EnclosingEntity* entity) override;
 
 		void optimize() override;
-
-		llvm::Value* generate();
 	};
 
 
 	class Declaration : public ClassStatement {
 	private:
+		int index;
 		string name;
 		Expression* expression;
 
@@ -514,7 +482,8 @@ namespace aast {
 
 		void setEnclosing(EnclosingEntity* entity) override;
 
-		llvm::Value* generate();
+		void setIndex(int index);
+		const int getIndex();
 	};
 }
 

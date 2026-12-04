@@ -327,12 +327,18 @@ aast::Entity* SemanticalAnalyzer::mapToAAST(Entity* oldVertex, aast::EnclosingEn
     else if (oldClassBody) {
         aast::ClassBody* newClassBody = new aast::ClassBody();
         ClassStatements* oldClassStatements = oldClassBody->classStatements;
+        int declarationIndex = -1;
         do {
             if (!oldClassStatements->classStatement) {
                 oldClassStatements = oldClassStatements->classStatements;
                 continue;
             }
             aast::ClassStatement* newClassStatement = dynamic_cast<aast::ClassStatement*>(this->mapToAAST(oldClassStatements->classStatement));
+            aast::Declaration* declaration = dynamic_cast<aast::Declaration*>(newClassStatement);
+            if (declaration) { 
+                declarationIndex++;
+                declaration->setIndex(declarationIndex);
+            }
             newClassBody->addClassStatement(newClassStatement);
             oldClassStatements = oldClassStatements->classStatements;
         } while (oldClassStatements);
@@ -366,12 +372,18 @@ aast::Entity* SemanticalAnalyzer::mapToAAST(Entity* oldVertex, aast::EnclosingEn
     else if (oldAnyBody) {
         aast::AnyBody* newAnyBody = new aast::AnyBody();
         Statements* oldStatements = oldAnyBody->statements;
+        int declarationIndex = -1;
         do {
             if (!oldStatements->statement) {
                 oldStatements = oldStatements->statements;
                 continue;
             }
             aast::Statement* newStatement = dynamic_cast<aast::Statement*>(this->mapToAAST(oldStatements->statement, newAnyBody));
+            aast::LocalDeclaration* declaration = dynamic_cast<aast::LocalDeclaration*>(newStatement);
+            if (declaration) {
+                declarationIndex++;
+                declaration->setIndex(declarationIndex);
+            }
             newAnyBody->addStatement(newStatement);
             if (dynamic_cast<aast::ReturnStatement*>(newStatement)) break;
             oldStatements = oldStatements->statements;

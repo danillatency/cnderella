@@ -29,3 +29,7 @@ void SemanticalAnalyzer::throwErrors() {
 void SemanticalAnalyzer::optimize() {
 	this->tree->optimize();
 }
+
+aast::Program* SemanticalAnalyzer::getTree() {
+	return this->tree;
+}

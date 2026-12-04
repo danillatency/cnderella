@@ -19,6 +19,8 @@ set(CPP_PARTS
     "errors/TerminalErrors.cpp"
     "errors/NonTerminalErrors.cpp"
     "errors/PrintRowColumn.cpp"
+
+    "code_generator/CodeGenerator.cpp"
 )
 
 add_executable(cnderella Main.cpp  ${CPP_PARTS})

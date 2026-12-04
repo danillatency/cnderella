@@ -12,6 +12,9 @@ MultiSpan aast::Entity::getMultiSpan() {
 void aast::Program::addClassDeclaration(aast::ClassDeclaration* classDeclaration) {
 	this->classDeclarations.push_back(classDeclaration);
 }
+vector<aast::ClassDeclaration*>* aast::Program::getClassDeclarations() {
+	return &this->classDeclarations;
+}
 
 
 void aast::ClassDeclaration::setClassName(string name) {
@@ -101,6 +104,12 @@ void aast::LocalDeclaration::setExpression(aast::Expression* expression) {
 }
 aast::Expression* aast::LocalDeclaration::getExpression() {
 	return this->expression;
+}
+void aast::LocalDeclaration::setIndex(int index) {
+	this->index = index;
+}
+const int aast::LocalDeclaration::getIndex() {
+	return this->index;
 }
 
 
@@ -222,4 +231,10 @@ void aast::Declaration::setExpression(aast::Expression* expression) {
 }
 aast::Expression* aast::Declaration::getExpression() {
 	return this->expression;
+}
+void aast::Declaration::setIndex(int index) {
+	this->index = index;
+}
+const int aast::Declaration::getIndex() {
+	return this->index;
 }
