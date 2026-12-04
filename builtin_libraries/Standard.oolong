@@ -281,7 +281,10 @@ end
 class AnyArray : AnyReference is
     var dynamic_type := "AnyArray"
 
-    this(length: Integer) => this.memory := systemAllocateMemory(length.value)
+    this(length: Integer) is
+        this.length := length
+        this.memory := systemAllocateMemory(length.value)
+    end
 
     method print() is
         '['.print()
@@ -306,8 +309,8 @@ class ArrayOfIntegers : AnyArray is
 
     this(length: Integer) => base(length)
     
-    method get(shift: Integer) : Integer => return systemShiftMemory(this.address, shift.value)
-    method set(shift: Integer, integer: Integer) => systemShiftMemory(this.address, shift.value) := integer
+    method get(shift: Integer) : Integer => return systemShiftMemory(this.memory, shift.value)
+    method set(shift: Integer, integer: Integer) => systemShiftMemory(this.memory, shift.value) := integer
 end
 
 
@@ -316,8 +319,8 @@ class ArrayOfBooleans : AnyArray is
 
     this(length: Integer) => base(length)
     
-    method get(shift: Integer) : Boolean => return systemShiftMemory(this.address, shift.value)
-    method set(shift: Integer, boolean: Boolean) => systemShiftMemory(this.address, shift.value) := boolean
+    method get(shift: Integer) : Boolean => return systemShiftMemory(this.memory, shift.value)
+    method set(shift: Integer, boolean: Boolean) => systemShiftMemory(this.memory, shift.value) := boolean
 end
 
 
@@ -326,8 +329,8 @@ class ArrayOfFloats : AnyArray is
 
     this(length: Integer) => base(length)
     
-    method get(shift: Integer) : Float => return systemShiftMemory(this.address, shift.value)
-    method set(shift: Integer, float: Float) => systemShiftMemory(this.address, shift.value) := float
+    method get(shift: Integer) : Float => return systemShiftMemory(this.memory, shift.value)
+    method set(shift: Integer, float: Float) => systemShiftMemory(this.memory, shift.value) := float
 end
 
 
@@ -336,8 +339,8 @@ class ArrayOfCharacters : AnyArray is
 
     this(length: Integer) => base(length)
     
-    method get(shift: Integer) : Character => return systemShiftMemory(this.address, shift.value)
-    method set(shift: Integer, character: Character) => systemShiftMemory(this.address, shift.value) := character
+    method get(shift: Integer) : Character => return systemShiftMemory(this.memory, shift.value)
+    method set(shift: Integer, character: Character) => systemShiftMemory(this.memory, shift.value) := character
     method equal(other: ArrayOfCharacters) => if this.length.equal(other.length).not() then false
         else
            var i := 0
@@ -357,7 +360,7 @@ class AnyList : AnyReference is
     method print() is
         '{'.print()
         if this.length.equal(Integer()).not() then
-            systemMemoryPrint(this.memory)
+            systemPrintMemory(this.memory)
             var next := this.next_list
             while next.is-empty().not() loop
                 systemPrintMemory(next.memory)
