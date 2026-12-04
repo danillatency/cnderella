@@ -14,7 +14,6 @@ set(CPP_PARTS
     "semantical_analyzer/AASTreeVerticesScoping.cpp"
     "semantical_analyzer/AASTreeVerticesValidation.cpp"
     "semantical_analyzer/AASTreeVerticesOptimization.cpp"
-    "semantical_analyzer/AASTreeVerticesGenerates.cpp"
 
     "errors/TerminalErrors.cpp"
     "errors/NonTerminalErrors.cpp"
