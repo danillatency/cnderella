@@ -1,22 +1,16 @@
 class Class is
-    var dynamic_type := "Class"
-    
-    method same-dynamic-type(other: Class) => return this.dynamic_type.equal(other.dynamic_type)
-    method print() => this.dynamic_type.print()
-    method print-line() => this.dynamic_type.print-line()
+    method print() => "Class".print()
+    method print-line() => "Class".print-line()
 end
 
 
 class System : Class is end
 
 
-class AnyValue : Class is
-    var dynamic_type := "AnyValue"
-end
+class AnyValue : Class is end
 
 
 class Integer : AnyValue is
-    var dynamic_type := "Integer"
     var value := systemAllocateInteger()
     var min := systemMinimalInteger()
     var max := systemMaximalInteger()
@@ -123,7 +117,6 @@ end
 
 
 class Boolean : AnyValue is
-    var dynamic_type := "Boolean"
     var value := systemAllocateBoolean()
 
     this() is end
@@ -151,7 +144,6 @@ end
 
 
 class Float : AnyValue is
-    var dynamic_type := "Float"
     var value := systemAllocateFloat()
     var min := systemMinimalFloat()
     var max := systemMaximalFloat()
@@ -248,7 +240,6 @@ end
 
 
 class Character : AnyValue is
-    var dynamic_type := "Character"
     var value := systemAllocateCharacter()
 
     this() is end
@@ -265,7 +256,6 @@ end
 
 
 class AnyReference : Class is
-    var dynamic_type := "AnyReference"
     var length := Integer()
     var memory := systemAllocateMemory()
 
@@ -279,8 +269,6 @@ end
 
 
 class AnyArray : AnyReference is
-    var dynamic_type := "AnyArray"
-
     this(length: Integer) is
         this.length := length
         this.memory := systemAllocateMemory(length.value)
@@ -305,8 +293,6 @@ end
 
 
 class ArrayOfIntegers : AnyArray is
-    var dynamic_type := "ArrayOfIntegers"
-
     this(length: Integer) => base(length)
     
     method get(shift: Integer) : Integer => return systemShiftMemory(this.memory, shift.value)
@@ -315,8 +301,6 @@ end
 
 
 class ArrayOfBooleans : AnyArray is
-    var dynamic_type := "ArrayOfBooleans"
-
     this(length: Integer) => base(length)
     
     method get(shift: Integer) : Boolean => return systemShiftMemory(this.memory, shift.value)
@@ -325,8 +309,6 @@ end
 
 
 class ArrayOfFloats : AnyArray is
-    var dynamic_type := "ArrayOfFloats"
-
     this(length: Integer) => base(length)
     
     method get(shift: Integer) : Float => return systemShiftMemory(this.memory, shift.value)
@@ -335,8 +317,6 @@ end
 
 
 class ArrayOfCharacters : AnyArray is
-    var dynamic_type := "ArrayOfCharacters"
-
     this(length: Integer) => base(length)
     
     method get(shift: Integer) : Character => return systemShiftMemory(this.memory, shift.value)
@@ -354,7 +334,6 @@ end
 
 
 class AnyList : AnyReference is
-    var dynamic_type := "AnyList"
     var next_list := AnyReference()
 
     method print() is
@@ -380,8 +359,6 @@ end
 
 
 class ListOfIntegers : AnyList is
-    var dynamic_type := "ListOfIntegers"
-
     this() is end
 
     method append(integer: Integer) =>
@@ -406,8 +383,6 @@ end
 
 
 class ListOfBooleans : AnyList is
-    var dynamic_type := "ListOfBooleans"
-
     this() is end
 
     method append(boolean: Boolean) =>
@@ -432,8 +407,6 @@ end
 
 
 class ListOfFloats : AnyList is
-    var dynamic_type := "ListOfFloats"
-
     this() is end
 
     method append(float: Float) =>
@@ -458,8 +431,6 @@ end
 
 
 class ListOfCharacters : AnyList is
-    var dynamic_type := "ListOfCharacters"
-
     this() is end
 
     method append(character: Character) =>
