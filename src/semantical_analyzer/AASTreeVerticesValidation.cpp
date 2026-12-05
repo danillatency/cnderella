@@ -394,7 +394,7 @@ vector<logic_error>* aast::IfStatement::checkTypes() {
 	combineErrors(errors, this->condition->checkTypes());
 	if (this->condition->getType() != "Boolean") {
 		aast::Access* lastAccess = extractLastAccess(this->getCondition()->getAccessesAndCalls());
-		errors->push_back(analyzer::Undeclared("element", lastAccess ? lastAccess->getMultiSpan().begin : this->getCondition()->getMultiSpan().begin));
+		errors->push_back(analyzer::TypesMismatch("Boolean", this->condition->getType(), lastAccess ? lastAccess->getMultiSpan().begin : this->getCondition()->getMultiSpan().begin));
 		return errors;
 	}
 	combineErrors(errors, this->trueBody->checkTypes());
