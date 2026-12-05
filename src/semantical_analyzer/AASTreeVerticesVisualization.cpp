@@ -133,7 +133,9 @@ void aast::AnyBody::selfPrint(unsigned int depth) {
 void aast::LocalDeclaration::selfPrint(unsigned int depth) {
 	cout << "[local-declaration]\n";
 	printSpace(depth + this->printPadding);
-	cout << "|-" << (this->name.empty() ? "[anonymous]" : this->name) << endl;
+	cout << "|-" << (this->name.empty() ? "[anonymous]" : this->name);
+	if (!this->expression->getType().empty()) cout << " [of type] " << this->expression->getType();
+	cout << endl;
 	printSpace(depth + this->printPadding);
 	cout << "\\_";
 	this->expression->selfPrint(depth + this->printPadding);
@@ -337,7 +339,9 @@ void aast::ConstructorDeclaration::selfPrint(unsigned int depth) {
 void aast::Declaration::selfPrint(unsigned int depth) {
 	cout << "[declaration]\n";
 	printSpace(depth + this->printPadding);
-	cout << "|- " << this->name << endl;
+	cout << "|- " << this->name;
+	if (!this->expression->getType().empty()) cout << " [of type] " << this->expression->getType();
+	cout << endl;
 	printSpace(depth + this->printPadding);
 	cout << "\\_";
 	this->expression->selfPrint(depth + this->printPadding);
