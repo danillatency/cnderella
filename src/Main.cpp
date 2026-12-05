@@ -31,7 +31,7 @@ int main(int argc, char* argv[]) {
 		SyntacticalAnalyzer ground(standardLexer.getTokenStorage());
 		ground.growTree();
 
-		ground.visualize();
+		//ground.visualize();
 
 		SemanticalAnalyzer semanticalAnalyzer;
 
@@ -49,7 +49,8 @@ int main(int argc, char* argv[]) {
 		CodeGenerator codeGenerator(semanticalAnalyzer.getTree());
 
 		codeGenerator.generate();
-
+		codeGenerator.writeIR("program.ll");
+		codeGenerator.writeLauncher("launcher.cpp");
 		// cin.ignore();
 	}
 	catch (const exception& e) {

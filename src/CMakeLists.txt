@@ -31,4 +31,5 @@ target_link_libraries(cnderella PRIVATE LLVMCore LLVMSupport)
 install(TARGETS cnderella RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}")
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/oolong_programs" DESTINATION "${CMAKE_INSTALL_PREFIX}")
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/builtin_libraries" DESTINATION "${CMAKE_INSTALL_PREFIX}")
-	
+install(FILES "${CMAKE_SOURCE_DIR}/src/code_generator/link.bat" DESTINATION "${CMAKE_INSTALL_PREFIX}")
+	 
