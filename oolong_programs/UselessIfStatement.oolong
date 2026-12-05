@@ -2,7 +2,7 @@ class UselessIfStatement is
     this() is
         var smth := Integer()
         if true then 
-            var smth := Character()
+            var smth := Boolean()
             if smth then var smth := Boolean() end
             Character().print-line()
         else  
