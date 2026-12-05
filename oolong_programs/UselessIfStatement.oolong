@@ -1,8 +1,12 @@
 class UselessIfStatement is
-    this() => 
+    this() is
+        var smth := Integer()
         if true then 
-            true.print-line()
+            var smth := Character()
+            if smth then var smth := Boolean() end
+            Character().print-line()
         else  
-            false.print-line()
+            Character().print-line()
         end
+    end
 end

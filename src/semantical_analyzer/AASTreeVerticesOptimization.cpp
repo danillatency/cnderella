@@ -28,6 +28,42 @@ void aast::MethodDeclaration::optimize() {
 }
 
 
+void converseExpression(aast::Expression* expression, aast::LocalDeclaration* declaration) {
+	aast::IdentifierBeginningExpression* idExpression = dynamic_cast<aast::IdentifierBeginningExpression*>(expression);
+	if (!idExpression) return;
+	if (idExpression->getIdentifier() != declaration->getName()) return;
+	if (!idExpression->getAccessesAndCalls()->size() || dynamic_cast<aast::Access*>(idExpression->getAccessesAndCalls()->at(0)))
+		idExpression->setIdentifier("."s + idExpression->getIdentifier());
+}
+void alphaConverse(aast::LocalDeclaration* declaration, aast::AnyBody* body) {
+	for (int i = 0; i < body->getStatements()->size(); i++) {
+		aast::LocalDeclaration* localDeclaration = dynamic_cast<aast::LocalDeclaration*>(body->getStatements()->at(i));
+		if (localDeclaration && localDeclaration->getName() == declaration->getName() && declaration->getEnclosing() != body) return;
+		aast::IdentifierBeginningExpression* idExpression = dynamic_cast<aast::IdentifierBeginningExpression*>(body->getStatements()->at(i));
+		converseExpression(idExpression, declaration);
+		aast::Assignment* assignment = dynamic_cast<aast::Assignment*>(body->getStatements()->at(i));
+		if (assignment) {
+			converseExpression(assignment->getExpression1(), declaration);
+			converseExpression(assignment->getExpression2(), declaration);
+			continue;
+		}
+		aast::IfStatement* ifStatement = dynamic_cast<aast::IfStatement*>(body->getStatements()->at(i));
+		if (ifStatement) {
+			converseExpression(ifStatement->getCondition(), declaration);
+			alphaConverse(declaration, ifStatement->getTrueBody());
+			alphaConverse(declaration, ifStatement->getFalseBody());
+			continue;
+		}
+		aast::WhileStatement* whileStatement = dynamic_cast<aast::WhileStatement*>(body->getStatements()->at(i));
+		if (whileStatement) {
+			converseExpression(whileStatement->getCondition(), declaration);
+			alphaConverse(declaration, whileStatement->getBody());
+			continue;
+		}
+		aast::ReturnStatement* returnStatement = dynamic_cast<aast::ReturnStatement*>(body->getStatements()->at(i));
+		if (returnStatement) converseExpression(returnStatement->getExpression(), declaration);
+	}
+}
 void aast::AnyBody::optimize() {
 	vector<int> removeThese;
 	vector<aast::AnyBody*> bodies;
@@ -48,8 +84,20 @@ void aast::AnyBody::optimize() {
 		int instead = false;
 		for (int j = 0; j < removeThese.size(); j++)
 			if (removeThese[j] == i) {
-				for (int k = 0; k < bodies[j]->getStatements()->size(); k++)
+				for (int k = 0; k < bodies[j]->getStatements()->size(); k++) {
+					aast::LocalDeclaration* mbLocalDeclaration = dynamic_cast<aast::LocalDeclaration*>(bodies[j]->getStatements()->at(k));
+					if (mbLocalDeclaration) {
+						aast::LocalDeclaration* local = dynamic_cast<aast::LocalDeclaration*>(this->statements.at(i)->getEnclosing()->searchHere(mbLocalDeclaration->getName(), nullptr));
+						if (local && local->getName() == mbLocalDeclaration->getName())
+							for (int k = 0; k < this->statements.size(); k++)
+								if (this->statements.at(k) == local) { 
+									alphaConverse(mbLocalDeclaration, bodies[j]);
+									mbLocalDeclaration->setName("."s + mbLocalDeclaration->getName());
+								}
+								else if (k == i) break;
+					}
 					newStatements->push_back(bodies[j]->getStatements()->at(k));
+				}
 				instead = true;
 			}
 		if (instead) continue;
