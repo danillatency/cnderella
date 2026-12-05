@@ -279,7 +279,7 @@ class AnyArray : AnyReference is
         var i := 0
         while i.less(this.length) loop
             systemShiftMemory(this.memory, i.value).print()
-            ", ".print()
+            if i.plus(1).less(this.length) then ','.print() ' '.print() end
             i := i.plus(1)
         end
         ']'.print()
@@ -330,6 +330,13 @@ class ArrayOfCharacters : AnyArray is
            end
            return true
         end
+    method print() is
+        var i := 0
+        while i.less(this.length) loop
+            systemShiftMemory(this.memory, i.value).print()
+            i := i.plus(1)
+        end
+    end
 end
 
 
@@ -342,11 +349,10 @@ class AnyList : AnyReference is
             systemPrintMemory(this.memory)
             var next := this.next_list
             while next.is-empty().not() loop
-                systemPrintMemory(next.memory)
                 ", ".print()
+                systemPrintMemory(next.memory)
                 next := next.as-list().next_list
             end
-            '}'.print()
         end
         '}'.print()
     end
