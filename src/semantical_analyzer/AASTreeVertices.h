@@ -346,6 +346,8 @@ namespace aast {
 		void selfPrint(unsigned int depth) override;
 
 		vector<logic_error>* checkTypes() override;
+
+		void setEnclosing(EnclosingEntity* entity) override;
 	};
 
 

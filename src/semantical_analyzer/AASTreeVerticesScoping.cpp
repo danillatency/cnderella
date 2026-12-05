@@ -62,6 +62,15 @@ void aast::Expression::setEnclosing(aast::EnclosingEntity* entity) {
 }
 
 
+void aast::LiteralBeginningExpression::setEnclosing(aast::EnclosingEntity* entity) {
+	this->enclosing = entity;
+	for (int i = 0; i < this->accessesAndCalls.size(); i++)
+		this->accessesAndCalls.at(i)->setEnclosing(entity);
+	for (int i = 0; i < this->literalCreationStatements.size(); i++)
+		this->literalCreationStatements.at(i)->setEnclosing(entity);
+}
+
+
 void aast::Call::setEnclosing(aast::EnclosingEntity* entity) {
 	this->enclosing = entity;
 	for (int i = 0; i < this->expressions.size(); i++)
